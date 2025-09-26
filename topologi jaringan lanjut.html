@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Topologi Jaringan Lanjutan — Demo</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8}
+    *{box-sizing:border-box}
+    body{font-family:Inter,Helvetica,Arial,sans-serif;margin:0;background:linear-gradient(180deg,#071022 0%, #071a2a 60%);color:#e6eef6}
+    header{padding:1.25rem;text-align:center}
+    header h1{margin:0;font-size:1.6rem}
+    header p{margin:0.25rem 0 0;color:var(--muted)}
+    main{max-width:980px;margin:1rem auto;padding:1rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+    .card{background:rgba(255,255,255,0.03);border-radius:12px;padding:1rem;box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .card h2{margin:0 0 0.5rem;font-size:1.1rem}
+    .ascii{font-family:monospace;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);padding:0.6rem;border-radius:8px;overflow:auto;color:#cce7ee}
+    .meta{color:var(--muted);font-size:0.9rem;margin-bottom:0.5rem}
+    .controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+    button{background:var(--accent);border:none;color:#012025;padding:.45rem .6rem;border-radius:8px;cursor:pointer;font-weight:600}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .add-form{display:flex;gap:.5rem;align-items:flex-start}
+    .add-form input,.add-form textarea{flex:1;padding:.5rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .footer{color:var(--muted);font-size:0.85rem;text-align:center;margin-top:1rem}
+    .editable{outline:2px dashed transparent;padding:.3rem;border-radius:6px}
+    .editable[contenteditable="true"]{outline-color:rgba(6,182,212,0.25)}
+    @media (max-width:520px){header h1{font-size:1.25rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Topologi Jaringan Lanjutan</h1>
+    <p>Halaman ini berisi penjelasan singkat, diagram ASCII, dan area yang bisa diedit langsung (double-click untuk edit).</p>
+  </header>
+
+  <main>
+    <section class="grid">
+      <article class="card">
+        <h2>Topologi Tree (Pohon)</h2>
+        <div class="meta">Gabungan Star + Bus — umum di sekolah/kampus</div>
+        <pre class="ascii editable" contenteditable="false" id="treeAscii">        Switch Utama
+            |
+   -------------------------
+   |           |           |
+Switch A   Switch B   Switch C
+   |           |           |
+ Komp1      Komp4       Komp7
+ Komp2      Komp5       Komp8
+ Komp3      Komp6       Komp9
+</pre>
+        <div class="controls">
+          <button data-toggle="#treeAscii">Edit</button>
+          <button class="ghost" data-copy="#treeAscii">Copy</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Topologi Mesh (Penuh)</h2>
+        <div class="meta">Semua node saling terhubung — tinggi redundansi</div>
+        <pre class="ascii editable" contenteditable="false" id="meshAscii">PC1 ----- PC2
+ | \     / |
+ |  \   /  |
+ |   \/   |
+PC3 --+-- PC4
+</pre>
+        <div class="controls">
+          <button data-toggle="#meshAscii">Edit</button>
+          <button class="ghost" data-copy="#meshAscii">Copy</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Topologi Hybrid</h2>
+        <div class="meta">Gabungan beberapa topologi — fleksibel untuk perusahaan</div>
+        <pre class="ascii editable" contenteditable="false" id="hybridAscii">          Router
+         /      \
+     Switch1   Switch2
+     / |  \     /   \
+   PC  PC  PC  PC   PC
+</pre>
+        <div class="controls">
+          <button data-toggle="#hybridAscii">Edit</button>
+          <button class="ghost" data-copy="#hybridAscii">Copy</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Topologi Hierarchical (Bertingkat)</h2>
+        <div class="meta">Core → Distribution → Access — pola enterprise</div>
+        <pre class="ascii editable" contenteditable="false" id="hierAscii">        [ Core Router ]
+             |
+      -----------------
+      |               |
+ [Dist Switch1]   [Dist Switch2]
+    |    |             |    |
+   PC   AP WiFi       PC   Printer
+</pre>
+        <div class="controls">
+          <button data-toggle="#hierAscii">Edit</button>
+          <button class="ghost" data-copy="#hierAscii">Copy</button>
+        </div>
+      </article>
+    </section>
+
+    <section style="margin-top:1rem" class="card">
+      <h2>Buat / Tambah Topologi Baru</h2>
+      <div class="meta">Masukkan judul dan diagram ASCII — akan disimpan di browser (localStorage).</div>
+      <form id="addForm" class="add-form">
+        <input id="newTitle" placeholder="Judul topologi (mis. Topologi Custom)" required>
+        <textarea id="newAscii" rows="3" placeholder="Gambarkan dengan ASCII atau catatan singkat..." required></textarea>
+        <button type="submit">Tambah</button>
+      </form>
+      <div id="customList" style="margin-top:.8rem"></div>
+    </section>
+
+    <div class="footer">Tips: Double-klik area diagram lalu tekan tombol <strong>Save</strong> untuk menyimpan perubahan ke browser. Kamu juga bisa langsung edit file HTML untuk perubahan permanen.</div>
+  </main>
+
+  <script>
+    // helper: toggle contenteditable and change button text
+    document.querySelectorAll('button[data-toggle]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const sel = document.querySelector(btn.getAttribute('data-toggle'));
+        if(!sel) return;
+        const isEditing = sel.getAttribute('contenteditable') === 'true';
+        sel.setAttribute('contenteditable', String(!isEditing));
+        sel.classList.toggle('editing', !isEditing);
+        btn.textContent = isEditing ? 'Edit' : 'Save';
+        // if saved, persist to localStorage by id
+        if(isEditing){
+          localStorage.setItem(sel.id, sel.textContent);
+        }
+      });
+    });
+
+    // copy to clipboard
+    document.querySelectorAll('button[data-copy]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const sel = document.querySelector(btn.getAttribute('data-copy'));
+        if(!sel) return;
+        try{
+          await navigator.clipboard.writeText(sel.textContent);
+          btn.textContent = 'Copied!';
+          setTimeout(()=>btn.textContent = 'Copy',900);
+        }catch(e){
+          alert('Gagal menyalin: ' + e);
+        }
+      });
+    });
+
+    // load saved diagrams from localStorage
+    ['treeAscii','meshAscii','hybridAscii','hierAscii'].forEach(id=>{
+      const el = document.getElementById(id);
+      const saved = localStorage.getItem(id);
+      if(el && saved) el.textContent = saved;
+    });
+
+    // add new custom topology
+    const addForm = document.getElementById('addForm');
+    const customList = document.getElementById('customList');
+    function renderCustoms(){
+      customList.innerHTML = '';
+      const keys = Object.keys(localStorage).filter(k=>k.startsWith('customTop_'));
+      keys.sort((a,b)=>localStorage.getItem(b).slice(0,30).localeCompare(localStorage.getItem(a).slice(0,30)));
+      keys.forEach(key=>{
+        try{
+          const data = JSON.parse(localStorage.getItem(key));
+          const wrap = document.createElement('div');wrap.className='card';
+          wrap.style.marginTop='.6rem';
+          wrap.innerHTML = `<strong>${escapeHtml(data.title)}</strong><pre class="ascii editable" contenteditable="false" id="${key}">${escapeHtml(data.ascii)}</pre>
+            <div class="controls">
+              <button data-toggle="#${key}">Edit</button>
+              <button class="ghost" data-copy="#${key}">Copy</button>
+              <button class="ghost" data-del="${key}">Hapus</button>
+            </div>`;
+          customList.appendChild(wrap);
+        }catch(e){/* ignore */}
+      });
+      // attach events for new buttons
+      customList.querySelectorAll('button[data-toggle]').forEach(btn=>{
+        btn.onclick = ()=>{
+          const sel = document.querySelector(btn.getAttribute('data-toggle'));
+          const isEditing = sel.getAttribute('contenteditable') === 'true';
+          sel.setAttribute('contenteditable', String(!isEditing));
+          btn.textContent = isEditing ? 'Edit' : 'Save';
+          if(isEditing){
+            localStorage.setItem(sel.id, sel.textContent);
+          }
+        }
+      });
+      customList.querySelectorAll('button[data-copy]').forEach(btn=>{
+        btn.onclick = async ()=>{
+          const sel = document.querySelector(btn.getAttribute('data-copy'));
+          try{ await navigator.clipboard.writeText(sel.textContent); btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy',900);}catch(e){alert('Gagal menyalin: '+e)}
+        }
+      });
+      customList.querySelectorAll('button[data-del]').forEach(btn=>{
+        btn.onclick = ()=>{
+          const k = btn.getAttribute('data-del');
+          if(confirm('Hapus topologi ini?')){ localStorage.removeItem(k); renderCustoms(); }
+        }
+      });
+    }
+    addForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const t = document.getElementById('newTitle').value.trim();
+      const a = document.getElementById('newAscii').value.trim();
+      if(!t || !a) return;
+      const key = 'customTop_' + Date.now();
+      localStorage.setItem(key, JSON.stringify({title:t,ascii:a}));
+      addForm.reset();
+      renderCustoms();
+    });
+    // escape helper
+    function escapeHtml(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+    // initial render
+    renderCustoms();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Topologi Jaringan Lanjutan — Demo</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8}
+    *{box-sizing:border-box}
+    body{font-family:Inter,Helvetica,Arial,sans-serif;margin:0;background:linear-gradient(180deg,#071022 0%, #071a2a 60%);color:#e6eef6}
+    header{padding:1.25rem;text-align:center}
+    header h1{margin:0;font-size:1.6rem}
+    header p{margin:0.25rem 0 0;color:var(--muted)}
+    main{max-width:980px;margin:1rem auto;padding:1rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
+    .card{background:rgba(255,255,255,0.03);border-radius:12px;padding:1rem;box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .card h2{margin:0 0 0.5rem;font-size:1.2rem}
+    .card p{color:var(--muted);font-size:0.9rem}
+    svg{max-width:100%;height:auto;margin:.5rem 0;background:#0c1a2e;border-radius:8px;padding:.4rem}
+    .ascii{font-family:monospace;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);padding:0.6rem;border-radius:8px;overflow:auto;color:#cce7ee}
+    .controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+    button{background:var(--accent);border:none;color:#012025;padding:.45rem .6rem;border-radius:8px;cursor:pointer;font-weight:600}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .footer{color:var(--muted);font-size:0.85rem;text-align:center;margin-top:1rem}
+    .editable{outline:2px dashed transparent;padding:.3rem;border-radius:6px}
+    .editable[contenteditable="true"]{outline-color:rgba(6,182,212,0.25)}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Topologi Jaringan Lanjutan</h1>
+    <p>Berikut penjelasan singkat beserta ilustrasi visual setiap topologi.</p>
+  </header>
+
+  <main>
+    <section class="grid">
+      <article class="card">
+        <h2>Topologi Tree (Pohon)</h2>
+        <p>Gabungan topologi Star dan Bus. Cocok digunakan di sekolah/kampus karena mudah diperluas. Jika backbone rusak, semua jaringan di bawahnya ikut mati.</p>
+        <svg viewBox="0 0 300 200">
+          <circle cx="150" cy="30" r="15" fill="#06b6d4" />
+          <text x="150" y="25" text-anchor="middle" font-size="10">Switch Utama</text>
+          <line x1="150" y1="45" x2="80" y2="90" stroke="#fff" />
+          <line x1="150" y1="45" x2="150" y2="90" stroke="#fff" />
+          <line x1="150" y1="45" x2="220" y2="90" stroke="#fff" />
+          <circle cx="80" cy="90" r="12" fill="#06b6d4" />
+          <circle cx="150" cy="90" r="12" fill="#06b6d4" />
+          <circle cx="220" cy="90" r="12" fill="#06b6d4" />
+          <text x="80" y="130" font-size="10" fill="#cce7ee">Switch A</text>
+          <text x="150" y="130" font-size="10" fill="#cce7ee">Switch B</text>
+          <text x="220" y="130" font-size="10" fill="#cce7ee">Switch C</text>
+        </svg>
+      </article>
+
+      <article class="card">
+        <h2>Topologi Mesh (Penuh)</h2>
+        <p>Semua perangkat saling terhubung satu sama lain. Digunakan di WAN/Internet karena redundansi tinggi, meskipun biaya kabel lebih besar.</p>
+        <svg viewBox="0 0 200 200">
+          <circle cx="50" cy="50" r="12" fill="#06b6d4" />
+          <circle cx="150" cy="50" r="12" fill="#06b6d4" />
+          <circle cx="50" cy="150" r="12" fill="#06b6d4" />
+          <circle cx="150" cy="150" r="12" fill="#06b6d4" />
+          <line x1="50" y1="50" x2="150" y2="50" stroke="#fff" />
+          <line x1="50" y1="50" x2="50" y2="150" stroke="#fff" />
+          <line x1="150" y1="50" x2="150" y2="150" stroke="#fff" />
+          <line x1="50" y1="150" x2="150" y2="150" stroke="#fff" />
+          <line x1="50" y1="50" x2="150" y2="150" stroke="#fff" />
+          <line x1="150" y1="50" x2="50" y2="150" stroke="#fff" />
+        </svg>
+      </article>
+
+      <article class="card">
+        <h2>Topologi Hybrid</h2>
+        <p>Gabungan dari beberapa topologi (misalnya Star + Ring atau Star + Mesh). Digunakan pada perusahaan besar dengan banyak cabang.</p>
+        <svg viewBox="0 0 300 200">
+          <rect x="140" y="20" width="20" height="20" fill="#06b6d4" />
+          <text x="150" y="15" font-size="10" text-anchor="middle">Router</text>
+          <line x1="150" y1="40" x2="80" y2="100" stroke="#fff" />
+          <line x1="150" y1="40" x2="220" y2="100" stroke="#fff" />
+          <circle cx="80" cy="100" r="12" fill="#06b6d4" />
+          <circle cx="220" cy="100" r="12" fill="#06b6d4" />
+          <line x1="80" y1="100" x2="50" y2="160" stroke="#fff" />
+          <line x1="80" y1="100" x2="110" y2="160" stroke="#fff" />
+          <line x1="220" y1="100" x2="190" y2="160" stroke="#fff" />
+          <line x1="220" y1="100" x2="250" y2="160" stroke="#fff" />
+          <circle cx="50" cy="160" r="8" fill="#06b6d4" />
+          <circle cx="110" cy="160" r="8" fill="#06b6d4" />
+          <circle cx="190" cy="160" r="8" fill="#06b6d4" />
+          <circle cx="250" cy="160" r="8" fill="#06b6d4" />
+        </svg>
+      </article>
+
+      <article class="card">
+        <h2>Topologi Hierarchical (Bertingkat)</h2>
+        <p>Struktur jaringan bertingkat: Core → Distribution → Access. Digunakan di jaringan enterprise agar manajemen lebih mudah.</p>
+        <svg viewBox="0 0 300 200">
+          <rect x="130" y="20" width="40" height="20" fill="#06b6d4" />
+          <text x="150" y="15" font-size="10" text-anchor="middle">Core Router</text>
+          <line x1="150" y1="40" x2="100" y2="90" stroke="#fff" />
+          <line x1="150" y1="40" x2="200" y2="90" stroke="#fff" />
+          <rect x="85" y="90" width="30" height="15" fill="#06b6d4" />
+          <rect x="185" y="90" width="30" height="15" fill="#06b6d4" />
+          <line x1="100" y1="105" x2="70" y2="150" stroke="#fff" />
+          <line x1="100" y1="105" x2="130" y2="150" stroke="#fff" />
+          <line x1="200" y1="105" x2="170" y2="150" stroke="#fff" />
+          <line x1="200" y1="105" x2="230" y2="150" stroke="#fff" />
+          <circle cx="70" cy="150" r="8" fill="#06b6d4" />
+          <circle cx="130" cy="150" r="8" fill="#06b6d4" />
+          <circle cx="170" cy="150" r="8" fill="#06b6d4" />
+          <circle cx="230" cy="150" r="8" fill="#06b6d4" />
+        </svg>
+      </article>
+    </section>
+
+    <div class="footer">Halaman ini menggunakan gambar SVG sederhana untuk ilustrasi topologi. Kamu bisa mengedit atau menambahkan detail sesuai kebutuhan langsung di file HTML.</div>
+  </main>
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Topologi Jaringan Lanjutan — Catatan</title>
+  <meta name="description" content="Penjelasan & ilustrasi topologi jaringan lanjutan: Tree, Mesh, Hybrid, Hierarchical. Bisa diedit dan disimpan di browser.">
+  <style>
+    :root{
+      --bg:#071022; --card:#0a1220; --accent:#06b6d4; --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background: linear-gradient(180deg,#041223 0%, #071a2a 60%);
+      color:#e6eef6; -webkit-font-smoothing:antialiased;
+    }
+    header{padding:1.1rem;text-align:center}
+    header h1{margin:0;font-size:1.4rem}
+    header p{margin:.3rem 0 0;color:var(--muted);font-size:0.95rem}
+    main{max-width:1100px;margin:1rem auto;padding:1rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+    .card{background:var(--glass);padding:1rem;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,23,0.5)}
+    .card h2{margin:.2rem 0;font-size:1.05rem}
+    .meta{color:var(--muted);font-size:0.9rem;margin-bottom:.6rem}
+    svg{width:100%;height:auto;background:#061428;border-radius:8px;padding:.5rem}
+    .controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+    button{background:var(--accent);border:none;color:#012025;padding:.45rem .6rem;border-radius:8px;cursor:pointer;font-weight:700}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .add-form{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:start}
+    .add-form input,.add-form textarea{width:100%;padding:.5rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .footer{color:var(--muted);text-align:center;margin-top:1rem;font-size:0.9rem}
+    .editable{font-family:monospace;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);padding:.6rem;border-radius:8px;color:#cce7ee;overflow:auto}
+    .editable[contenteditable="true"]{outline:2px dashed rgba(6,182,212,0.25)}
+    @media (max-width:600px){ .add-form{grid-template-columns:1fr} header h1{font-size:1.15rem} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Topologi Jaringan Lanjutan</h1>
+    <p>Penjelasan + ilustrasi. Klik <strong>Edit</strong> pada tiap diagram untuk mengubah lalu <strong>Save</strong> untuk menyimpan ke browser.</p>
+  </header>
+
+  <main>
+    <section class="grid">
+      <!-- Tree -->
+      <article class="card">
+        <h2>Topologi Tree (Pohon)</h2>
+        <div class="meta">Gabungan Star + Bus — mudah diperluas; backbone adalah titik lemah.</div>
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g fill="#06b6d4" stroke="#06b6d4" stroke-width="0.5">
+            <circle cx="150" cy="30" r="12"></circle>
+            <rect x="140" y="42" width="20" height="8" fill="#06b6d4" />
+            <line x1="150" y1="42" x2="90" y2="90" stroke="#fff" />
+            <line x1="150" y1="42" x2="150" y2="90" stroke="#fff" />
+            <line x1="150" y1="42" x2="210" y2="90" stroke="#fff" />
+            <circle cx="90" cy="90" r="10"></circle>
+            <circle cx="150" cy="90" r="10"></circle>
+            <circle cx="210" cy="90" r="10"></circle>
+            <line x1="90" y1="100" x2="60" y2="140" stroke="#fff" />
+            <line x1="90" y1="100" x2="120" y2="140" stroke="#fff" />
+            <line x1="150" y1="100" x2="150" y2="140" stroke="#fff" />
+            <line x1="210" y1="100" x2="180" y2="140" stroke="#fff" />
+            <line x1="210" y1="100" x2="240" y2="140" stroke="#fff" />
+            <circle cx="60" cy="140" r="8"></circle>
+            <circle cx="120" cy="140" r="8"></circle>
+            <circle cx="150" cy="140" r="8"></circle>
+            <circle cx="180" cy="140" r="8"></circle>
+            <circle cx="240" cy="140" r="8"></circle>
+          </g>
+        </svg>
+        <div class="controls">
+          <button data-toggle="#tree_txt">Edit</button>
+          <button class="ghost" data-copy="#tree_txt">Copy</button>
+        </div>
+        <pre id="tree_txt" class="editable" contenteditable="false">
+Switch Utama
+   /   |   \
+Switch A Switch B Switch C
+  |        |        |
+Komp1    Komp4    Komp7
+Komp2    Komp5    Komp8
+Komp3    Komp6    Komp9
+        </pre>
+      </article>
+
+      <!-- Mesh -->
+      <article class="card">
+        <h2>Topologi Mesh (Penuh)</h2>
+        <div class="meta">Setiap node terhubung ke semua node lain — sangat tahan gangguan.</div>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <g fill="#06b6d4">
+            <circle cx="50" cy="50" r="10"></circle>
+            <circle cx="150" cy="50" r="10"></circle>
+            <circle cx="50" cy="150" r="10"></circle>
+            <circle cx="150" cy="150" r="10"></circle>
+            <line x1="50" y1="50" x2="150" y2="50" stroke="#fff" />
+            <line x1="50" y1="50" x2="50" y2="150" stroke="#fff" />
+            <line x1="150" y1="50" x2="150" y2="150" stroke="#fff" />
+            <line x1="50" y1="150" x2="150" y2="150" stroke="#fff" />
+            <line x1="50" y1="50" x2="150" y2="150" stroke="#fff" />
+            <line x1="150" y1="50" x2="50" y2="150" stroke="#fff" />
+          </g>
+        </svg>
+        <div class="controls">
+          <button data-toggle="#mesh_txt">Edit</button>
+          <button class="ghost" data-copy="#mesh_txt">Copy</button>
+        </div>
+        <pre id="mesh_txt" class="editable" contenteditable="false">
+PC1 ----- PC2
+ | \     / |
+ |  \   /  |
+ |   \/   |
+PC3 --+-- PC4
+        </pre>
+      </article>
+
+      <!-- Hybrid -->
+      <article class="card">
+        <h2>Topologi Hybrid</h2>
+        <div class="meta">Gabungan beberapa topologi (Star + Mesh / Ring dll). Fleksibel untuk banyak kasus.</div>
+        <svg viewBox="0 0 300 180" aria-hidden="true">
+          <g fill="#06b6d4">
+            <rect x="140" y="18" width="20" height="14"></rect>
+            <line x1="150" y1="32" x2="90" y2="82" stroke="#fff" />
+            <line x1="150" y1="32" x2="210" y2="82" stroke="#fff" />
+            <circle cx="90" cy="82" r="10"></circle>
+            <circle cx="210" cy="82" r="10"></circle>
+            <line x1="90" y1="82" x2="60" y2="140" stroke="#fff" />
+            <line x1="90" y1="82" x2="120" y2="140" stroke="#fff" />
+            <line x1="210" y1="82" x2="180" y2="140" stroke="#fff" />
+            <line x1="210" y1="82" x2="240" y2="140" stroke="#fff" />
+            <circle cx="60" cy="140" r="7"></circle>
+            <circle cx="120" cy="140" r="7"></circle>
+            <circle cx="180" cy="140" r="7"></circle>
+            <circle cx="240" cy="140" r="7"></circle>
+          </g>
+        </svg>
+        <div class="controls">
+          <button data-toggle="#hybrid_txt">Edit</button>
+          <button class="ghost" data-copy="#hybrid_txt">Copy</button>
+        </div>
+        <pre id="hybrid_txt" class="editable" contenteditable="false">
+       Router
+      /      \
+  Switch1  Switch2
+  / | \     /  \
+ PC PC PC  PC  PC
+        </pre>
+      </article>
+
+      <!-- Hierarchical -->
+      <article class="card">
+        <h2>Topologi Hierarchical (Bertingkat)</h2>
+        <div class="meta">Core → Distribution → Access. Memudahkan manajemen dan segmentasi (VLAN, ACL).</div>
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g fill="#06b6d4">
+            <rect x="130" y="18" width="40" height="14"></rect>
+            <line x1="150" y1="32" x2="100" y2="82" stroke="#fff" />
+            <line x1="150" y1="32" x2="200" y2="82" stroke="#fff" />
+            <rect x="85" y="82" width="30" height="12"></rect>
+            <rect x="185" y="82" width="30" height="12"></rect>
+            <line x1="100" y1="94" x2="70" y2="150" stroke="#fff" />
+            <line x1="100" y1="94" x2="130" y2="150" stroke="#fff" />
+            <line x1="200" y1="94" x2="170" y2="150" stroke="#fff" />
+            <line x1="200" y1="94" x2="230" y2="150" stroke="#fff" />
+            <circle cx="70" cy="150" r="7"></circle>
+            <circle cx="130" cy="150" r="7"></circle>
+            <circle cx="170" cy="150" r="7"></circle>
+            <circle cx="230" cy="150" r="7"></circle>
+          </g>
+        </svg>
+        <div class="controls">
+          <button data-toggle="#hier_txt">Edit</button>
+          <button class="ghost" data-copy="#hier_txt">Copy</button>
+        </div>
+        <pre id="hier_txt" class="editable" contenteditable="false">
+[ Core Router ]
+     |
+[Dist Switch1]   [Dist Switch2]
+   |     |          |     |
+  PC    AP         PC   Printer
+        </pre>
+      </article>
+    </section>
+
+    <!-- Add custom -->
+    <section style="margin-top:1rem" class="card">
+      <h2>Buat / Tambah Topologi Baru</h2>
+      <div class="meta">Masukkan judul & diagram ASCII — tersimpan ke browser (localStorage).</div>
+      <form id="addForm" class="add-form">
+        <input id="newTitle" placeholder="Judul (mis. Topologi Kantor)" required>
+        <textarea id="newAscii" rows="3" placeholder="Diagram ASCII atau catatan..." required></textarea>
+        <div style="grid-column:1 / -1;display:flex;gap:.5rem;justify-content:flex-end">
+          <button type="submit">Tambah</button>
+          <button type="button" id="clearAll" class="ghost">Hapus Semua Custom</button>
+        </div>
+      </form>
+      <div id="customList" style="margin-top:.8rem"></div>
+    </section>
+
+    <div class="footer">Catatan: Edit hanya menyimpan ke browsermu (localStorage). Untuk membagikan ke orang lain, upload file ini ke GitHub Pages / Netlify.</div>
+  </main>
+
+  <script>
+    // Toggle edit/save for pre elements
+    function toggleEditable(selBtn){
+      const sel = document.querySelector(selBtn.getAttribute('data-toggle'));
+      if(!sel) return;
+      const editing = sel.getAttribute('contenteditable') === 'true';
+      sel.setAttribute('contenteditable', String(!editing));
+      sel.classList.toggle('editing', !editing);
+      selBtn.textContent = editing ? 'Edit' : 'Save';
+      if(editing){
+        // was editing, now saved
+        try{ localStorage.setItem(sel.id, sel.textContent); }catch(e){}
+      }
+    }
+
+    document.querySelectorAll('button[data-toggle]').forEach(btn=>{
+      btn.addEventListener('click', ()=> toggleEditable(btn));
+    });
+
+    // Copy to clipboard
+    document.querySelectorAll('button[data-copy]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const sel = document.querySelector(btn.getAttribute('data-copy'));
+        try{
+          await navigator.clipboard.writeText(sel.textContent);
+          const old = btn.textContent; btn.textContent = 'Copied!';
+          setTimeout(()=>btn.textContent = old,900);
+        }catch(e){
+          alert('Gagal menyalin: ' + e);
+        }
+      });
+    });
+
+    // Load saved built-ins
+    ['tree_txt','mesh_txt','hybrid_txt','hier_txt'].forEach(id=>{
+      const el = document.getElementById(id);
+      const saved = localStorage.getItem(id);
+      if(el && saved) el.textContent = saved;
+    });
+
+    // Custom topologies
+    const addForm = document.getElementById('addForm');
+    const customList = document.getElementById('customList');
+
+    function escapeHtml(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+    function renderCustoms(){
+      customList.innerHTML = '';
+      const keys = Object.keys(localStorage).filter(k=>k.startsWith('customTop_'));
+      keys.sort((a,b)=>b.localeCompare(a)); // newest first
+      keys.forEach(key=>{
+        try{
+          const obj = JSON.parse(localStorage.getItem(key));
+          const id = key;
+          const wrap = document.createElement('div');
+          wrap.className = 'card';
+          wrap.style.marginTop = '.6rem';
+          wrap.innerHTML = `<strong>${escapeHtml(obj.title)}</strong>
+            <pre id="${id}" class="editable" contenteditable="false">${escapeHtml(obj.ascii)}</pre>
+            <div class="controls">
+              <button data-toggle="#${id}">Edit</button>
+              <button class="ghost" data-copy="#${id}">Copy</button>
+              <button class="ghost" data-del="${id}">Hapus</button>
+            </div>`;
+          customList.appendChild(wrap);
+        }catch(e){ /* ignore */ }
+      });
+      // attach events
+      customList.querySelectorAll('button[data-toggle]').forEach(btn=>{
+        btn.onclick = ()=> toggleEditable(btn);
+      });
+      customList.querySelectorAll('button[data-copy]').forEach(btn=>{
+        btn.onclick = async ()=>{
+          const sel = document.querySelector(btn.getAttribute('data-copy'));
+          try{ await navigator.clipboard.writeText(sel.textContent); btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy',900);}catch(e){alert('Gagal: '+e)}
+        };
+      });
+      customList.querySelectorAll('button[data-del]').forEach(btn=>{
+        btn.onclick = ()=>{
+          const k = btn.getAttribute('data-del');
+          if(confirm('Hapus topologi ini?')){ localStorage.removeItem(k); renderCustoms(); }
+        };
+      });
+    }
+
+    addForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const t = document.getElementById('newTitle').value.trim();
+      const a = document.getElementById('newAscii').value.trim();
+      if(!t || !a) return;
+      const key = 'customTop_' + Date.now();
+      localStorage.setItem(key, JSON.stringify({title:t,ascii:a}));
+      addForm.reset();
+      renderCustoms();
+    });
+
+    document.getElementById('clearAll').addEventListener('click', ()=>{
+      if(confirm('Hapus semua topologi custom yang tersimpan di browser?')){
+        Object.keys(localStorage).filter(k=>k.startsWith('customTop_')).forEach(k=>localStorage.removeItem(k));
+        renderCustoms();
+      }
+    });
+
+    // Initial render
+    renderCustoms();
+  </script>
+</body>
+</html># Catatan Topologi Jaringan Lanjutan
+
+Website sederhana untuk menyimpan catatan pelajaran tentang **topologi jaringan** (Tree, Mesh, Hybrid, Hierarchical).
+
+## ✨ Fitur
+- Penjelasan + ilustrasi SVG untuk tiap topologi.
+- Diagram ASCII bisa **diedit langsung** di browser.
+- Catatan tersimpan di browser (localStorage).
+- Bisa menambah topologi custom melalui form.
+- Responsif (HP & PC) dan mudah digunakan.
+
+## 🚀 Cara Menjalankan
+1. Download / clone repo ini.
+2. Buka file `index.html` di browser.
+
+## 🌍 Publish ke GitHub Pages
+1. Masuk ke Settings repo → Pages.
+2. Pada Source pilih: `Deploy from a branch`.
+3. Branch: `main` dan folder `/ (root)`.
+4. Save → Website akan bisa diakses di:
+
+

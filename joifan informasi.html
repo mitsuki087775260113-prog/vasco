@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal Informasi - Nama Organisasi</title>
+  <meta name="VascoJoifanZai" content="Portal informasi sederhana: berita, layanan, tentang kami, dan kontak." />
+  <style>
+    :root{--accent:#0b76ef;--muted:#666;--bg:#f7f9fc;--card:#fff}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#111}
+    header{background:linear-gradient(90deg,var(--accent),#4ea3ff); color:white;padding:28px 16px}
+    .container{max-width:1000px;margin:0 auto;padding:24px}
+    nav{display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .brand{font-weight:700;font-size:1.25rem}
+    .navlinks a{color:white;text-decoration:none;margin-left:12px;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+    .hero h1{margin:0;font-size:1.9rem}
+    .hero p{margin:0;color:rgba(255,255,255,0.95)}
+    main{margin-top:-20px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    h2{margin-top:0}
+    .muted{color:var(--muted)}
+    .news-item{display:flex;gap:12px}
+    .news-item img{width:110px;height:72px;object-fit:cover;border-radius:8px}
+    footer{padding:20px 0;color:var(--muted);text-align:center}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn-primary{background:var(--accent);color:white}
+    .contact-list{list-style:none;padding:0;margin:0}
+    .contact-list li{margin:6px 0}
+    @media (max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.navlinks{display:none}}
+    @media (max-width:520px){.grid{grid-template-columns:1fr}.hero h1{font-size:1.5rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">PortalInformasi</div>
+        <div class="navlinks">
+          <a href="#about">Tentang</a>
+          <a href="#services">Layanan</a>
+          <a href="#news">Berita</a>
+          <a href="#contact">Kontak</a>
+        </div>
+      </nav>
+      <section class="hero" style="margin-top:18px">
+        <div>
+          <h1>Selamat datang di Portal Informasi</h1>
+          <p>Berita, layanan, dan pengumuman terbaru — semua di satu tempat. Kami menghadirkan informasi yang jelas, cepat, dan dapat dipercaya untuk komunitas.</p>
+          <p style="margin-top:12px"><a class="btn btn-primary" href="#news">Lihat Berita Terbaru</a></p>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="teori instalasi jaringan">
+      <h2>Tentang Kami</h2>
+      <p class="muted">PortalInformasi adalah sumber informasi lokal yang menyediakan berita, pengumuman, dan panduan layanan untuk warga dan organisasi. Visi kami adalah meningkatkan akses informasi yang akurat dan bermanfaat.</p>
+      <ul>
+        <li><strong>Visi:</strong> Informasi mudah diakses oleh semua orang.</li>
+        <li><strong>Misi:</strong> Menyajikan berita lokal, panduan layanan publik, dan pengumuman komunitas.</li>
+      </ul>
+    </section>
+
+    <section id="services" class="card">
+      <h2>Layanan Kami</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Berita Lokal</h3>
+          <p class="muted">Liputan cepat tentang kejadian penting di lingkungan Anda: acara, pengumuman, dan isu publik.</p>
+        </div>
+        <div class="card">
+          <h3>Panduan Publik</h3>
+          <p class="muted">Panduan langkah demi langkah untuk keperluan administratif, pendaftaran, dan layanan publik.</p>
+        </div>
+        <div class="card">
+          <h3>Pengumuman Komunitas<TKA/h3>
+          <p class="muted">Tempat untuk memasang pengumuman acara komunitas, lowongan, dan kegiatan sosial.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="card">
+      <h2>Berita Terbaru</h2>
+      <div class="news-item">
+        <img src="https://via.placeholder.com/220x140.png?text=Berita+1" alt="Berita 1">
+        <div>
+          <h3 style="margin:0">Judul Berita Utama Hari Ini</h3>
+          <p class="muted" style="margin:6px 0 0">Ringkasan singkat berita utama — 2 menit baca. <a href="#">Baca selengkapnya →</a></p>
+        </div>
+      </div>
+
+      <hr style="margin:14px 0">
+      <div class="news-item">
+        <img src="https://via.placeholder.com/220x140.png?text=Berita+2" alt="Berita 2">
+        <div>
+          <h3 style="margin:0">Pengumuman Kegiatan Komunitas</h3>
+          <p class="muted" style="margin:6px 0 0">Informasi acara mendatang dan cara mendaftar. <a href="#">Detail →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Kontak</h2>
+      <p class="muted">Butuh bantuan atau ingin mengirim pengumuman? Hubungi kami lewat:</p>
+      <ul class="contact-list">
+        <li>Email: <a href="mailto:zaijoifan@gmail.com.example">info@portalinfo.example</a></li>
+        <li>Telepon: <a href="tel:+621234567890">+62 123-4567-890</a></li>
+        <li>Alamat: Jl. Kp.palalangon RT01/RW09 kota cianjurli>
+      </ul>
+      <p style="margin-top:12px">Atau gunakan formulir singkat:</p>
+      <form onsubmit="event.preventDefault(); alert('Pesan terkirim — demo');" class="card" style="padding:12px">
+        <label>Nama<br><input required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e6eef9"></label>
+        <label style="display:block;margin-top:8px">Email<br><input type="email" required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e6eef9"></label>
+        <label style="display:block;margin-top:8px">Pesan<br><textarea required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e6eef9" rows="4"></textarea></label>
+        <p style="margin-top:8px"><button class="btn btn-primary" type="submit">Kirim Pesan</button></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>PortalInformasi</strong>
+          <div class="muted">© " + new Date().getFullYear().toString() + " Semua hak dilindungi</div>
+        </div>
+        <div class="muted">Dibuat dengan ❤️ oleh Tim PortalInformasi</div>
+      </div>
+      <p style="margin-top:8px">Versi demo — sesuaikan konten, logo, dan warna sesuai kebutuhan.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Script kecil untuk mengganti tahun footer (fallback jika server-side tidak tersedia)
+    try{
+      const yearSpan = document.querySelector('footer .card strong').nextElementSibling;
+      if(yearSpan) yearSpan.textContent = '© ' + new Date().getFullYear() + ' Semua hak dilindungi';
+    }catch(e){}
+  </script>
+</body>
+</html>

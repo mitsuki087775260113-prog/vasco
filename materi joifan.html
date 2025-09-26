@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TKA & Jaringan Komputer — Info</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --accent:#0f62fe; --muted:#6b7280;
+      --maxw:1000px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{
+      margin:0; background:var(--bg); color:#0b1220; -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+    }
+    .wrap{max-width:var(--maxw); margin:28px auto; padding:20px;}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;background:linear-gradient(135deg,var(--accent),#7c5cff);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    nav{margin-left:auto}
+    nav a{margin-left:12px;text-decoration:none;color:var(--muted);font-weight:600}
+    .hero{background:linear-gradient(180deg, rgba(15,98,254,0.06), transparent); padding:18px;border-radius:12px;display:flex;gap:18px;align-items:center}
+    .hero h1{margin:0;font-size:20px}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+    @media (max-width:880px){ .grid{grid-template-columns:1fr} nav{display:none} .hero{flex-direction:column;align-items:flex-start} }
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(13,20,30,0.05)}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .section-title h2{margin:0;font-size:16px}
+    .small{font-size:13px;color:var(--muted)}
+    ul{padding-left:18px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef3ff;color:var(--accent);font-weight:600;margin-right:8px;font-size:13px}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+    .code{background:#f4f6fb;padding:10px;border-radius:8px;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;font-size:13px}
+    .toc a{display:block;padding:8px 0;color:var(--accent);text-decoration:none}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:700}
+    .flex{display:flex;gap:10px;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">TI</div>
+        <div>
+          <div style="font-weight:800">Info Pendidikan & IT</div>
+          <div class="small">TKA • Jaringan Komputer</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#tka">TKA</a>
+        <a href="#jaringan">Jaringan</a>
+        <a href="#tips">Tips</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </header>
+
+    <section class="hero card">
+      <div>
+        <h1>Panduan singkat: Tes Kemampuan Akademik (TKA) & Dasar Jaringan Komputer</h1>
+        <p class="small" style="margin-top:6px">Ringkasan informatif untuk siswa, guru, dan pemula di bidang IT.</p>
+      </div>
+      <div style="margin-left:auto" class="flex">
+        <a class="btn" href="#tka">Mulai</a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- main -->
+      <main>
+        <!-- TKA -->
+        <article id="tka" class="card" style="margin-bottom:18px">
+          <div class="section-title">
+            <h2>TKA — Tes Kemampuan Akademik</h2>
+            <div class="small">Apa, tujuan, & siapa yang mengikuti</div>
+          </div>
+
+          <p><strong>Apa itu TKA?</strong><br>
+            TKA (Tes Kemampuan Akademik) adalah asesmen terstandar yang dirancang untuk mengukur capaian akademik siswa pada mata pelajaran sesuai kurikulum. TKA biasanya bersifat indikator/pengukur kompetensi dan tidak selalu menentukan kelulusan (tergantung kebijakan setempat).</p>
+
+          <h3 style="margin-top:12px">Tujuan utama</h3>
+          <ul>
+            <li>Menilai ketercapaian kompetensi siswa secara objektif.</li>
+            <li>Memberi informasi kekuatan & kelemahan belajar siswa.</li>
+            <li>Mendukung seleksi akademik atau perbaikan pembelajaran.</li>
+          </ul>
+
+          <h3 style="margin-top:12px">Siapa yang mengikuti?</h3>
+          <p>Siswa dari berbagai jenjang (SD/SMP/SMA/SMK) tergantung kebijakan pelaksana; sering digunakan sekolah, pemerintah daerah, atau pusat pendidikan untuk pemetaan mutu.</p>
+
+          <h3 style="margin-top:12px">Contoh materi yang sering diujikan</h3>
+          <ul>
+            <li>Bahasa Indonesia (pemahaman bacaan & tata bahasa)</li>
+            <li>Matematika (konsep dasar sampai menengah)</li>
+            <li>IPA/IPS atau kompetensi kejuruan untuk SMK</li>
+          </ul>
+
+          <h3 style="margin-top:12px">Tips persiapan singkat</h3>
+          <ol>
+            <li>Buat jadwal belajar terstruktur, fokus pada kelemahan.</li>
+            <li>Latihan soal serupa format TKA (waktu & kondisi seperti ujian).</li>
+            <li>Pelajari soal-soal komprehensif: pemahaman, penalaran, aplikasi.</li>
+            <li>Istirahat cukup sebelum hari tes dan atur manajemen waktu saat ujian.</li>
+          </ol>
+        </article>
+
+        <!-- Jaringan Komputer -->
+        <article id="jaringan" class="card" style="margin-bottom:18px">
+          <div class="section-title">
+            <h2>Jaringan Komputer — Dasar untuk Pemula</h2>
+            <div class="small">Pengertian, jenis, perangkat, dan konsep dasar</div>
+          </div>
+
+          <p><strong>Apa itu jaringan komputer?</strong><br>
+            Jaringan komputer adalah kumpulan dua atau lebih perangkat (komputer, server, printer, router) yang saling terhubung untuk bertukar data dan berbagi sumber daya.</p>
+
+          <h3 style="margin-top:12px">Jenis jaringan berdasarkan jangkauan</h3>
+          <ul>
+            <li><strong>LAN (Local Area Network):</strong> jaringan lokal, mis. di rumah atau kantor kecil.</li>
+            <li><strong>MAN (Metropolitan Area Network):</strong> jaringan antar cabang dalam satu kota.</li>
+            <li><strong>WAN (Wide Area Network):</strong> jaringan luas, menghubungkan area geografis besar (mis. internet).</li>
+          </ul>
+
+          <h3 style="margin-top:12px">Topologi umum</h3>
+          <ul>
+            <li>Bus — semua perangkat terhubung pada satu jalur utama.</li>
+            <li>Star — perangkat terhubung melalui hub/switch pusat.</li>
+            <li>Ring — perangkat tersambung membentuk cincin.</li>
+            <li>Mesh — banyak jalur redundant untuk keandalan tinggi.</li>
+          </ul>
+
+          <h3 style="margin-top:12px">Perangkat penting</h3>
+          <ul>
+            <li><strong>Router:</strong> mengarahkan paket antar jaringan (mis. LAN ke internet).</li>
+            <li><strong>Switch:</strong> menghubungkan perangkat di jaringan lokal.</li>
+            <li><strong>Access Point:</strong> menyediakan koneksi nirkabel (Wi-Fi).</li>
+            <li><strong>Modem:</strong> menghubungkan jaringan ke layanan ISP.</li>
+          </ul>
+
+          <h3 style="margin-top:12px">Konsep & protokol dasar</h3>
+          <ul>
+            <li><strong>IP Address:</strong> identitas perangkat di jaringan (IPv4/IPv6).</li>
+            <li><strong>Subnetting:</strong> membagi jaringan menjadi segmen lebih kecil.</li>
+            <li><strong>DHCP:</strong> layanan yang memberi IP otomatis.</li>
+            <li><strong>DNS:</strong> sistem penamaan (mengubah nama domain ke IP).</li>
+            <li><strong>TCP/UDP:</strong> protokol transport untuk komunikasi data.</li>
+          </ul>
+
+          <h3 style="margin-top:12px">Contoh perintah dasar (CLI)</h3>
+          <div class="code">
+            ping 8.8.8.8<br>
+            ipconfig /all (Windows) atau ifconfig / ip addr (Linux)<br>
+            traceroute 8.8.8.8 (atau tracert pada Windows)
+          </div>
+
+          <p style="margin-top:10px">Pelajari praktik langsung: pasang LAN kecil, konfigurasi IP statis/dinamis, dan coba debugging sederhana seperti <em>ping</em> dan <em>traceroute</em>.</p>
+        </article>
+
+        <!-- Tips & Sumber -->
+        <article id="tips" class="card" style="margin-bottom:18px">
+          <div class="section-title">
+            <h2>Tips Belajar & Sumber Rekomendasi</h2>
+            <div class="small">Cara belajar efektif dan bahan referensi</div>
+          </div>
+
+          <h3>Strategi belajar TKA</h3>
+          <ul>
+            <li>Gunakan bank soal & simulasi waktu.</li>
+            <li>Latihan pemahaman bacaan tiap hari 15–30 menit.</li>
+            <li>Belajar kelompok untuk diskusi soal sulit.</li>
+          </ul>
+
+          <h3>Latihan jaringan komputer</h3>
+          <ul>
+            <li>Praktik merakit PC & konfigurasi LAN.</li>
+            <li>Gunakan simulator seperti Packet Tracer / GNS3 untuk latihan jaringan.</li>
+            <li>Pelajari dokumentasi perangkat (router/switch) dan standar protokol.</li>
+          </ul>
+
+          <h3>Belajar mandiri & kursus</h3>
+          <p>Ikuti kursus online, tutorial video, dan dokumentasi resmi vendor. Perbanyak latihan praktik daripada hanya teori.</p>
+        </article>
+
+      </main>
+
+      <!-- sidebar -->
+      <aside>
+        <div class="card toc">
+          <div class="section-title"><h2>Ringkasan cepat</h2><div class="small">Klik untuk lompat</div></div>
+          <a href="#tka">• Apa itu TKA?</a>
+          <a href="#jaringan">• Dasar Jaringan Komputer</a>
+          <a href="#tips">• Tips & Sumber</a>
+          <hr style="margin:12px 0">
+          <div class="small">Keyword</div>
+          <div style="margin-top:8px">
+            <span class="tag">TKA</span><span class="tag">LAN</span><span class="tag">Router</span><span class="tag">IP</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="section-title"><h2>Download</h2><div class="small">Materi singkat</div></div>
+          <p class="small">Anda dapat menyimpan halaman ini sebagai PDF melalui browser (Print → Save as PDF).</p>
+          <a class="btn" href="#kontak">Minta Materi</a>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="section-title"><h2>FAQ singkat</h2><div class="small">Jawaban cepat</div></div>
+          <p class="small"><strong>Apakah TKA menentukan kelulusan?</strong><br>Biasanya tidak; periksa kebijakan sekolah atau pemerintah setempat.</p>
+          <p class="small"><strong>Perangkat apa wajib dimiliki untuk praktik jaringan?</strong><br>Minimal: 2 komputer, 1 switch, kabel LAN; atau gunakan simulator jika perangkat terbatas.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section id="kontak" class="card" style="margin-top:18px">
+      <div class="section-title"><h2>Kontak & Penutup</h2><div class="small">Butuh materi lebih lanjut?</div></div>
+      <p>Jika Anda mau, tambahkan konten yang ingin ditampilkan (mis. jadwal TKA, bank soal, tutorial video). Untuk pengembangan lanjutan: konversi ke CMS sederhana, atau tambahkan halaman soal & kuis interaktif.</p>
+      <p class="small">Dibuat dengan tujuan edukasi — ringkasan & pengantar.</p>
+    </section>
+
+    <footer>
+      © 2025 Info Pendidikan & IT — dibuat otomatis. Sumber: dokumen kebijakan & materi pendidikan, referensi jaringan.
+    </footer>
+  </div>
+</body>
+</html>

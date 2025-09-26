@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<!-- saved from url=(0030)http://127.0.0.1:3000/joe.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script type="text/javascript" src="./Modul Keamanan Jaringan dalam Dunia Kerja ditulis oleh joepan_files/___vscode_livepreview_injected_script"></script>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modul Keamanan Jaringan dalam Dunia Kerja</title>
+  <meta name="description" content="Modul ringkas tentang keamanan jaringan untuk dunia kerja: konsep dasar, ancaman, teknologi, penerapan, strategi, dan kesimpulan.">
+  <style>
+    :root{
+      --bg:#0f172a;        /* slate-900 */
+      --muted:#1e293b;     /* slate-800 */
+      --card:#111827;      /* gray-900 */
+      --txt:#e5e7eb;       /* gray-200 */
+      --sub:#94a3b8;       /* slate-400 */
+      --accent:#22d3ee;    /* cyan-400 */
+      --accent2:#38bdf8;   /* sky-400 */
+      --ok:#22c55e;        /* green-500 */
+      --warn:#f59e0b;      /* amber-500 */
+      --bad:#ef4444;       /* red-500 */
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif;line-height:1.65}
+    a{color:var(--accent2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      padding:48px 24px; text-align:center; background:
+       radial-gradient(1200px 600px at 50% -20%, rgba(34,211,238,.25), transparent 60%),
+       linear-gradient(180deg, #0b1220, var(--bg));
+      border-bottom:1px solid #1f2937;
+    }
+    h1{font-size:clamp(1.8rem, 1.2rem + 2.5vw, 3rem); margin:0 0 8px; letter-spacing:.3px}
+    .subtitle{color:var(--sub);max-width:900px;margin:0 auto}
+    .wrap{max-width:1100px;margin:0 auto;padding:24px}
+    nav.toc{background:var(--muted);border:1px solid #223047;padding:16px 18px;border-radius:16px}
+    nav.toc h2{margin-top:0;font-size:1.1rem}
+    nav.toc ol{margin:0 0 0 20px}
+    section{background:var(--card);border:1px solid #223047;margin-top:20px;padding:22px;border-radius:18px}
+    h2{margin-top:0}
+    .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;border:1px solid #2b3a52;color:var(--sub)}
+    .grid{display:grid;gap:16px}
+    @media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}}
+    code, pre{background:#0b1220;color:#d1e7ff;border:1px solid #223047;border-radius:12px}
+    code{padding:2px 6px}
+    pre{padding:14px;overflow:auto}
+    table{width:100%;border-collapse:collapse;background:#0b1220;border:1px solid #223047;border-radius:12px;overflow:hidden}
+    th, td{padding:10px;border-bottom:1px solid #223047;text-align:left}
+    tr:last-child td{border-bottom:none}
+    mark{background:linear-gradient(90deg, rgba(34,211,238,.2), rgba(56,189,248,.2));padding:0 .3em;border-radius:6px}
+    .callout{border-left:4px solid var(--accent);padding:10px 14px;background:#0b1220;border-radius:12px}
+    footer{color:var(--sub);text-align:center;padding:40px 20px}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid #2b3a52;border-radius:999px}
+    .kpi{display:inline-block;background:#0b1220;border:1px solid #223047;padding:10px 12px;border-radius:12px;margin-right:8px}
+    .tag{display:inline-block;background:#0b1220;border:1px solid #223047;color:#cbd5e1;padding:4px 10px;border-radius:999px;margin:3px 6px 0 0;font-size:.85rem}
+    .check{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+    /* Print */
+    @media print{
+      header, nav.toc{box-shadow:none; background:white; color:black}
+      body{background:white;color:black}
+      section{page-break-inside:avoid; border:1px solid #ddd}
+      a{color:#0645ad}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Modul Keamanan Jaringan dalam Dunia Kerja</h1>
+    <p class="subtitle">Materi ringkas dan praktis untuk memahami <mark>keamanan jaringan</mark> yang relevan di lingkungan profesional: dari konsep dasar, ancaman, hingga strategi penerapan.</p>
+    <div style="margin-top:14px">
+      <span class="pill"><span class="badge">Versi</span> v1.0</span>
+      <span class="pill"><span class="badge">Terakhir diperbarui</span> 29 Agustus 2025</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="toc" aria-label="Daftar Isi">
+      <h2>Daftar Isi</h2>
+      <ol>
+        <li><a href="http://127.0.0.1:3000/joe.html#bab1">Pendahuluan</a></li>
+        <li><a href="http://127.0.0.1:3000/joe.html#bab2">Konsep Dasar Jaringan</a></li>
+        <li><a href="http://127.0.0.1:3000/joe.html#bab3">Ancaman dan Serangan pada Jaringan</a></li>
+        <li><a href="http://127.0.0.1:3000/joe.html#bab4">Teknologi dan Keamanan Jaringan</a></li>
+        <li><a href="http://127.0.0.1:3000/joe.html#bab5">Penerapan dalam Dunia Kerja</a></li>
+        <li><a href="http://127.0.0.1:3000/joe.html#bab6">Strategi Keamanan Jaringan</a></li>
+        <li><a href="http://127.0.0.1:3000/joe.html#bab7">Kesimpulan</a></li>
+      </ol>
+    </nav>
+
+    <!-- BAB 1 -->
+    <section id="bab1">
+      <h2>Bab 1 — Pendahuluan</h2>
+      <p>Keamanan jaringan adalah serangkaian kebijakan, proses, dan teknologi yang dirancang untuk melindungi kerahasiaan, integritas, dan ketersediaan (CIA triad) data saat ditransmisikan maupun disimpan di infrastruktur jaringan.</p>
+      <div class="grid grid-2">
+        <div>
+          <h3>Tujuan Utama</h3>
+          <ul>
+            <li><strong>Kerahasiaan</strong>: mencegah akses tidak sah.</li>
+            <li><strong>Integritas</strong>: mencegah modifikasi tak berizin.</li>
+            <li><strong>Ketersediaan</strong>: memastikan layanan tetap berjalan.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Manfaat Bisnis</h3>
+          <ul>
+            <li>Meminimalkan downtime dan kerugian finansial.</li>
+            <li>Mendukung kepatuhan (mis. ISO 27001, PCI DSS).</li>
+            <li>Meningkatkan kepercayaan pelanggan dan mitra.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout"><strong>Catatan:</strong> Keamanan adalah <em>proses</em>, bukan produk. Perlu evaluasi dan perbaikan berkelanjutan.</div>
+    </section>
+
+    <!-- BAB 2 -->
+    <section id="bab2">
+      <h2>Bab 2 — Konsep Dasar Jaringan</h2>
+      <h3>Arsitektur &amp; Model Referensi</h3>
+      <ul>
+        <li>Model <strong>OSI</strong> (7 layer) dan <strong>TCP/IP</strong> (4 layer).</li>
+        <li>Topologi umum: bintang, mesh, hybrid, dan arsitektur berlapis (access–distribution–core).</li>
+      </ul>
+
+      <h3>Perangkat &amp; Fungsinya</h3>
+      <table>
+        <thead>
+          <tr><th>Perangkat</th><th>Fungsi Utama</th><th>Risiko Umum</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Router</td><td>Routing antar jaringan</td><td>Salah konfigurasi ACL</td></tr>
+          <tr><td>Switch</td><td>Switching layer 2/3</td><td>VLAN hopping, STP abuse</td></tr>
+          <tr><td>Firewall</td><td>Kontrol lalu lintas</td><td>Rule sprawl, port terbuka</td></tr>
+          <tr><td>WAP/AP</td><td>Akses nirkabel</td><td>Weak WPA, rogue AP</td></tr>
+          <tr><td>Server</td><td>Layanan aplikasi</td><td>Patch terlambat, misconfig</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Konsep Keamanan Kunci</h3>
+      <ul>
+        <li><strong>Segementasi/VLAN</strong> untuk membatasi domain siar.</li>
+        <li><strong>Least Privilege</strong> &amp; <strong>Zero Trust</strong>.</li>
+        <li><strong>Enkripsi</strong> in-transit (TLS/IPsec) &amp; at-rest.</li>
+        <li><strong>Identity</strong>: AAA (Authentication, Authorization, Accounting).</li>
+      </ul>
+    </section>
+
+    <!-- BAB 3 -->
+    <section id="bab3">
+      <h2>Bab 3 — Ancaman dan Serangan pada Jaringan</h2>
+      <div class="grid grid-2">
+        <div>
+          <h3>Vektor Umum</h3>
+          <ul>
+            <li><strong>Reconnaissance</strong>: port scanning, fingerprinting.</li>
+            <li><strong>Eksploitasi</strong>: RCE, privilege escalation.</li>
+            <li><strong>Post-Exploitation</strong>: persistence, lateral movement.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Jenis Serangan</h3>
+          <ul>
+            <li>DoS/DDoS, MITM, ARP spoofing.</li>
+            <li>DNS poisoning, BGP hijack (lanjutan).</li>
+            <li>Phishing, credential stuffing.</li>
+            <li>Malware: ransomware, worm, trojan.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Indikator Kompromi (IoC)</h3>
+      <ul>
+        <li>Lonjakan trafik anomali (pps/bps) dan koneksi outbound yang tidak biasa.</li>
+        <li>Perubahan konfigurasi tanpa change record.</li>
+        <li>Alert dari IDS/IPS, EDR, atau SIEM.</li>
+      </ul>
+      <h3>Contoh Log Anomali</h3>
+      <pre><code>[FW] DROP TCP 203.0.113.5:53422 -&gt; 10.10.10.8:22 SYN (SINGLE SOURCE 4000+/min)
+[IDS] ARP SPOOF DETECTED: 10.10.20.5 claims 10.10.20.1
+[DNS] NXDOMAIN spike on suspicious domains *.xyzq.top</code></pre>
+    </section>
+
+    <!-- BAB 4 -->
+    <section id="bab4">
+      <h2>Bab 4 — Teknologi dan Keamanan Jaringan</h2>
+      <h3>Kontrol Preventif</h3>
+      <ul>
+        <li><strong>Firewall</strong>: stateful, NGFW, WAF.</li>
+        <li><strong>Segementasi</strong>: VLAN, ACL, mikrosegmentasi.</li>
+        <li><strong>Enkripsi</strong>: TLS 1.2+, IPsec, WPA3.</li>
+      </ul>
+      <h3>Deteksi &amp; Respons</h3>
+      <ul>
+        <li><strong>IDS/IPS</strong>, <strong>NDR</strong>, <strong>EDR/XDR</strong>.</li>
+        <li><strong>SIEM</strong> untuk korelasi log &amp; alur insiden.</li>
+        <li><strong>Honeytoken/Honeypot</strong> untuk deteksi dini.</li>
+      </ul>
+      <h3>Akses &amp; Identitas</h3>
+      <ul>
+        <li>802.1X, NAC, MFA, PAM (Privileged Access Management).</li>
+        <li>Prinsip Zero Trust Network Access (ZTNA).</li>
+      </ul>
+      <h3>Keandalan &amp; Ketersediaan</h3>
+      <ul>
+        <li>Redundansi (HA), load balancing, QoS, anti-DDoS.</li>
+        <li>Backup/restore, DRP/BCP.</li>
+      </ul>
+    </section>
+
+    <!-- BAB 5 -->
+    <section id="bab5">
+      <h2>Bab 5 — Penerapan dalam Dunia Kerja</h2>
+      <h3>Standar Kebijakan</h3>
+      <ul>
+        <li>Acceptable Use Policy (AUP) dan Password Policy.</li>
+        <li>Patch/Change Management, Vulnerability Management (SLA remediasi).</li>
+        <li>Data Classification &amp; Handling.</li>
+      </ul>
+      <h3>Contoh Arsitektur Referensi (Ringkas)</h3>
+      <pre><code>Internet
+  │
+[Edge FW/NGFW]──[WAF]──[DMZ: Reverse Proxy, Mail GW]
+  │
+[Core Switch]──[NAC/802.1X]──[Segmen: User, Server, OT]
+  │
+[IDS/IPS][SIEM][EDR/XDR][Backup]</code></pre>
+      <h3>Checklist Implementasi</h3>
+      <ul>
+        <li><span class="check">✔</span> Inventaris aset &amp; peta data.</li>
+        <li><span class="check">✔</span> Segmentasi &amp; hardening baseline.</li>
+        <li><span class="check">✔</span> MFA untuk semua akses istimewa.</li>
+        <li><span class="check">✔</span> Logging terpusat &amp; retensi memadai.</li>
+        <li><span class="check">✔</span> Simulasi phishing &amp; pelatihan karyawan.</li>
+      </ul>
+    </section>
+
+    <!-- BAB 6 -->
+    <section id="bab6">
+      <h2>Bab 6 — Strategi Keamanan Jaringan</h2>
+      <h3>Kerangka Kerja</h3>
+      <ul>
+        <li><strong>Defense in Depth</strong>: berlapis dari endpoint hingga perimeter.</li>
+        <li><strong>Risk-Based</strong>: fokus pada aset &amp; ancaman prioritas.</li>
+        <li><strong>Security by Design</strong>: integrasi sejak awal proyek.</li>
+      </ul>
+      <h3>Proses Operasional</h3>
+      <ol>
+        <li><strong>Identifikasi</strong>: CMDB, threat modeling.</li>
+        <li><strong>Proteksi</strong>: kontrol preventif &amp; edukasi.</li>
+        <li><strong>Deteksi</strong>: telemetri &amp; korelasi SIEM.</li>
+        <li><strong>Respons</strong>: playbook IR, forensik, komunikasi.</li>
+        <li><strong>Pemulihan</strong>: restore, pasca-insiden, perbaikan.</li>
+      </ol>
+      <h3>Metric/KPI Sederhana</h3>
+      <p>
+        <span class="kpi"><strong>MTTD</strong> &lt; 1 jam</span>
+        <span class="kpi"><strong>MTTR</strong> &lt; 24 jam</span>
+        <span class="kpi"><strong>Patch SLA</strong> kritikal &lt; 7 hari</span>
+      </p>
+      <div class="callout"><strong>Tip:</strong> Otomatiskan tugas rutin (contoh: deployment rule firewall, rotasi sertifikat) untuk konsistensi dan kecepatan respon.</div>
+    </section>
+
+    <!-- BAB 7 -->
+    <section id="bab7">
+      <h2>Bab 7 — Kesimpulan</h2>
+      <p>Keamanan jaringan yang efektif membutuhkan kombinasi <em>teknologi</em>, <em>proses</em>, dan <em>manusia</em>. Dengan memahami dasar-dasar, mengenali ancaman, dan menerapkan strategi yang tepat, organisasi dapat mengurangi risiko dan menjaga kontinuitas bisnis.</p>
+      <h3>Ringkasan Poin Penting</h3>
+      <ul>
+        <li>Bangun fondasi: segmentasi, enkripsi, identitas kuat.</li>
+        <li>Monitor terus-menerus &amp; respons cepat atas insiden.</li>
+        <li>Tingkatkan budaya keamanan melalui edukasi berkelanjutan.</li>
+      </ul>
+      <h3>Latihan Singkat (Opsional)</h3>
+      <ol>
+        <li>Jelaskan perbedaan IDS dan IPS.</li>
+        <li>Rancang segmentasi sederhana untuk jaringan kantor 3 lantai.</li>
+        <li>Buat daftar kontrol untuk mitigasi ransomware.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Lampiran — Istilah &amp; Singkatan</h2>
+      <p class="tag">ACL</p><p class="tag">SIEM</p><p class="tag">ZTNA</p><p class="tag">NAC</p><p class="tag">EDR/XDR</p><p class="tag">DoS/DDoS</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 — Modul Keamanan Jaringan. Dibuat untuk pembelajaran internal. Anda bebas menyesuaikan dan mencetak.</p>
+  </footer>
+
+
+
+
+
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modul Keamanan Jaringan dalam Dunia Kerja</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; color: #222;}
+    h1, h2 {color: #2c3e50;}
+    section {background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+    .author {font-style: italic; color: #555; margin-top: 10px;}
+  </style>
+
+
+  <h1>Modul Keamanan Jaringan dalam Dunia Kerja</h1>
+
+  <section id="bab1">
+    <h2>Bab 1 — Pendahuluan</h2>
+    <p>Pembahasan mengenai dasar keamanan jaringan, pentingnya menjaga kerahasiaan, integritas, dan ketersediaan data.</p>
+    <p class="author">Ditulis oleh: Joe</p>
+  </section>
+
+  <section id="bab2">
+    <h2>Bab 2 — Konsep Dasar Jaringan</h2>
+    <p>Pengenalan model OSI, TCP/IP, perangkat jaringan, serta prinsip keamanan seperti enkripsi dan segmentasi.</p>
+    <p class="author">Ditulis oleh: Joe</p>
+  </section>
+
+  <section id="bab3">
+    <h2>Bab 3 — Ancaman dan Serangan pada Jaringan</h2>
+    <p>Mengulas berbagai bentuk serangan seperti DoS/DDoS, phishing, malware, dan teknik rekayasa sosial.</p>
+    <p class="author">Ditulis oleh: Joe</p>
+  </section>
+
+  <section id="bab4">
+    <h2>Bab 4 — Teknologi dan Keamanan Jaringan</h2>
+    <p>Membahas firewall, IDS/IPS, VPN, enkripsi, serta sistem deteksi dan respon insiden.</p>
+    <p class="author">Ditulis oleh: Joe</p>
+  </section>
+
+  <section id="bab5">
+    <h2>Bab 5 — Penerapan dalam Dunia Kerja</h2>
+    <p>Penerapan kebijakan keamanan jaringan, arsitektur keamanan, dan praktik terbaik di lingkungan kerja.</p>
+    <p class="author">Ditulis oleh: Joe</p>
+  </section>
+
+  <section id="bab6">
+    <h2>Bab 6 — Strategi Keamanan Jaringan</h2>
+    <p>Strategi pertahanan berlapis, manajemen risiko, serta integrasi keamanan sejak tahap perencanaan.</p>
+    <p class="author">Ditulis oleh: Joe</p>
+  </section>
+
+  <section id="bab7">
+    <h2>Bab 7 — Kesimpulan</h2>
+    <p>Ringkasan pentingnya menjaga keamanan jaringan dengan kombinasi teknologi, proses, dan edukasi pengguna.</p>
+    <p class="author">Ditulis oleh: Joe</p>
+  </section>
+
+
+
+</body></html>
